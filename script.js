@@ -40,7 +40,7 @@ const textBox = document.querySelector(".text-box");
 
 const numButtons = document.querySelectorAll(".num").forEach(numButton =>{
     numButton.addEventListener("click", (e) =>{
-        inputNumber(e.currentTarget)
+        inputNumber(e.currentTarget.textContent)
     });
 });
 
@@ -75,11 +75,27 @@ decimalButton.addEventListener("click", e =>{
     decimal();
 });
 
+document.addEventListener("keydown", (e)=>{
+    if (e.key >= '0' && e.key <= '9'){
+        inputNumber(e.key)
+    } else if(e.key === "X" || e.key === "/" || e.key === "+"){
+        inputOperator(e.key);
+    } else if(e.key === "-"){
+        plusMinus();
+    } else if (e.key === "`"){
+        inputOperator("—");
+    } else if (e.key === "Enter"){
+        equal();
+    } else if (e.key === "Backspace"){
+        textBox.textContent = textBox.textContent.slice(0, -1);
+    }
+})
+
 function inputNumber(num){
     if(textBox.textContent === "X" || textBox.textContent === "—" || textBox.textContent === "/" || textBox.textContent === "+" || textBox.textContent === divZero){
         clearText();
     }
-    textBox.textContent +=  num.textContent;
+    textBox.textContent +=  num;
 };
 
 function inputOperator(op){
